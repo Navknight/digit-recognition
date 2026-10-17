@@ -1,0 +1,2 @@
+-march=native
+-std=c++17
