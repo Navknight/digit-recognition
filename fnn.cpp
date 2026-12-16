@@ -419,21 +419,18 @@ void export_weights(const Network &net, const string &filename) {
 // Main
 // ============================================================
 
-int main() {
+// Usage: fnn [mnist_dir] [weights.json]
+// mnist_dir holds the four unzipped idx files (default: data). The weights
+// are written only when a path is given.
+int main(int argc, char **argv) {
 
-  // CHANGE THIS TO YOUR MNIST DIRECTORY
-  string data_dir = "/home/navknight/.cache/kagglehub/datasets/hojjatk/"
-                    "mnist-dataset/versions/1";
+  string data_dir = argc > 1 ? argv[1] : "data";
 
-  auto images = load_images(data_dir +
-                            "/train-images-idx3-ubyte/train-images-idx3-ubyte");
-  auto test_images =
-      load_images(data_dir + "/t10k-images-idx3-ubyte/t10k-images-idx3-ubyte");
+  auto images = load_images(data_dir + "/train-images-idx3-ubyte");
+  auto test_images = load_images(data_dir + "/t10k-images-idx3-ubyte");
 
-  auto labels = load_labels(data_dir +
-                            "/train-labels-idx1-ubyte/train-labels-idx1-ubyte");
-  auto test_labels =
-      load_labels(data_dir + "/t10k-labels-idx1-ubyte/t10k-labels-idx1-ubyte");
+  auto labels = load_labels(data_dir + "/train-labels-idx1-ubyte");
+  auto test_labels = load_labels(data_dir + "/t10k-labels-idx1-ubyte");
   cout << "Loaded " << images.count << " images\n";
 
   Network net;
@@ -508,5 +505,6 @@ int main() {
 
   cout << "test accuracy: " << 100.0 * correct / n << "%\n";
 
-  export_weights(net, "../navknight.github.io/public/nn/digits.json");
+  if (argc > 2)
+    export_weights(net, argv[2]);
 }
